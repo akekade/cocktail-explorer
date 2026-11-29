@@ -1,4 +1,5 @@
 import { GLASS_NAMES, ICE_NAMES, type Drink } from '../data/drinks';
+import { placeName } from '../data/places';
 import { ingredientName } from '../data/ingredients';
 import { hasIngredient } from '../lib/matcher';
 import type { Part } from './three/parts';
@@ -11,17 +12,34 @@ interface Props {
   focus: Part | null;
   onFocus: (part: Part | null) => void;
   onFocusIngredient: (id: string) => void;
+  /** Object URL of the user's photo, for drinks they added. */
+  photoUrl?: string;
+  onEdit: () => void;
+  onDelete: () => void;
+  onShowOnMap?: () => void;
 }
 
-export function RecipePanel({ drink, parts, pantry, focus, onFocus, onFocusIngredient }: Props) {
+export function RecipePanel({ drink, parts, pantry, focus, onFocus, onFocusIngredient, photoUrl, onEdit, onDelete, onShowOnMap }: Props) {
   const pantrySet = new Set(pantry);
   const showStock = pantry.length > 0;
 
   return (
     <article className="recipe">
+      {photoUrl && <img className="recipe-photo" src={photoUrl} alt={`Your photo of ${drink.name}`} />}
       <div className="recipe-cat">{drink.category}</div>
       <h2>{drink.name}</h2>
-      <p className="recipe-desc">{drink.description}</p>
+      {(drink.source || drink.origin) && (
+        <div className="recipe-source">
+          {drink.source?.restaurant && <span>From {drink.source.restaurant}</span>}
+          {drink.origin && (
+            <button className="link" onClick={onShowOnMap} title="Show on the map">
+              📍 {[drink.origin.place, placeName(drink.origin.country, drink.origin.region)].filter(Boolean).join(', ')}
+            </button>
+          )}
+          {drink.source && <span className="muted">Added {new Date(drink.source.addedAt).toLocaleDateString()}</span>}
+        </div>
+      )}
+      {drink.description && <p className="recipe-desc">{drink.description}</p>}
 
       <div className="meta">
         <span className="meta-chip">
@@ -78,15 +96,30 @@ export function RecipePanel({ drink, parts, pantry, focus, onFocus, onFocusIngre
         </>
       )}
 
-      <h3>Steps</h3>
-      <ol className="steps">
-        {drink.steps.map((s, i) => (
-          <li key={i}>
-            <span className="step-num">{i + 1}</span>
-            <span>{s}</span>
-          </li>
-        ))}
-      </ol>
+      {drink.steps.length > 0 && (
+        <>
+          <h3>Steps</h3>
+          <ol className="steps">
+            {drink.steps.map((s, i) => (
+              <li key={i}>
+                <span className="step-num">{i + 1}</span>
+                <span>{s}</span>
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
+
+      {drink.source?.kind === 'user' && (
+        <div className="recipe-actions">
+          <button className="btn" onClick={onEdit}>
+            Edit recipe
+          </button>
+          <button className="btn danger" onClick={onDelete}>
+            Delete
+          </button>
+        </div>
+      )}
     </article>
   );
 }

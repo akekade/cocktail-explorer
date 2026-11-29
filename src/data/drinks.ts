@@ -62,9 +62,28 @@ export interface LiquidLayer {
   opacity?: number;
 }
 
+/** Where a drink comes from. Codes are ISO 3166-1 alpha-2; region is a US state postal code. */
+export interface Origin {
+  country: string;
+  region?: string;
+  place?: string;
+  /** Caveats, e.g. a disputed origin. */
+  note?: string;
+}
+
+/** Set on drinks the user added themselves. */
+export interface DrinkSource {
+  kind: 'user';
+  restaurant?: string;
+  photoId?: string;
+  addedAt: number;
+}
+
 export interface Drink {
   id: string;
   name: string;
+  origin?: Origin;
+  source?: DrinkSource;
   category: Category;
   description: string;
   glass: GlassType;
@@ -113,6 +132,7 @@ export const DRINKS: Drink[] = [
   {
     id: 'old-fashioned',
     name: 'Old Fashioned',
+    origin: { country: 'US', region: 'KY', place: 'Louisville', note: 'The Pendennis Club in Louisville claims it; the recipe is older than any one bar.' },
     category: 'Spirit-Forward',
     description: 'Whiskey, a little sugar and bitters. One of the oldest cocktails there is, and still the benchmark.',
     glass: 'rocks',
@@ -143,6 +163,7 @@ export const DRINKS: Drink[] = [
   {
     id: 'manhattan',
     name: 'Manhattan',
+    origin: { country: 'US', region: 'NY', place: 'New York City' },
     category: 'Spirit-Forward',
     description: 'Rye, sweet vermouth and bitters, stirred and served up. Rich, spicy and smooth.',
     glass: 'nick-nora',
@@ -168,6 +189,7 @@ export const DRINKS: Drink[] = [
   {
     id: 'negroni',
     name: 'Negroni',
+    origin: { country: 'IT', place: 'Florence', note: 'Said to be first mixed for Count Camillo Negroni around 1919.' },
     category: 'Spirit-Forward',
     description: 'Equal parts gin, Campari and sweet vermouth. Bitter, bright and very easy to remember.',
     glass: 'rocks',
@@ -193,6 +215,7 @@ export const DRINKS: Drink[] = [
   {
     id: 'boulevardier',
     name: 'Boulevardier',
+    origin: { country: 'FR', place: 'Paris', note: "Harry's New York Bar, 1920s." },
     category: 'Spirit-Forward',
     description: 'A Negroni made with whiskey instead of gin. Warmer, rounder and a little richer.',
     glass: 'rocks',
@@ -218,6 +241,7 @@ export const DRINKS: Drink[] = [
   {
     id: 'martini',
     name: 'Dry Martini',
+    origin: { country: 'US', region: 'NY', place: 'New York City', note: 'Disputed: Martinez, California also claims it.' },
     category: 'Spirit-Forward',
     description: 'Gin and dry vermouth, stirred very cold. Crisp, clean and endlessly adjustable.',
     glass: 'martini',
@@ -244,6 +268,7 @@ export const DRINKS: Drink[] = [
   {
     id: 'espresso-martini',
     name: 'Espresso Martini',
+    origin: { country: 'GB', place: 'London', note: 'Dick Bradsell, 1980s.' },
     category: 'Spirit-Forward',
     description: 'Vodka, coffee liqueur and fresh espresso, shaken hard until a thick crema forms on top.',
     glass: 'martini',
@@ -276,6 +301,7 @@ export const DRINKS: Drink[] = [
   {
     id: 'whiskey-sour',
     name: 'Whiskey Sour',
+    origin: { country: 'US' },
     category: 'Sours',
     description: 'Bourbon, lemon and sugar, with optional egg white for a silky foam cap.',
     glass: 'rocks',
@@ -309,6 +335,7 @@ export const DRINKS: Drink[] = [
   {
     id: 'margarita',
     name: 'Margarita',
+    origin: { country: 'MX', note: 'Several Mexican bars claim it, from Tijuana to Ensenada.' },
     category: 'Sours',
     description: 'Tequila, orange liqueur and lime with a salted rim. Bright, tart and refreshing.',
     glass: 'margarita',
@@ -339,6 +366,7 @@ export const DRINKS: Drink[] = [
   {
     id: 'daiquiri',
     name: 'Daiquiri',
+    origin: { country: 'CU', place: 'Daiquirí / Havana' },
     category: 'Sours',
     description: 'Rum, lime and sugar. The classic version is shaken and served up, not frozen.',
     glass: 'coupe',
@@ -364,6 +392,7 @@ export const DRINKS: Drink[] = [
   {
     id: 'cosmopolitan',
     name: 'Cosmopolitan',
+    origin: { country: 'US', region: 'NY', place: 'New York City', note: 'Popularized in Manhattan; Miami and Provincetown, MA also claim it.' },
     category: 'Sours',
     description: 'Citrus vodka, orange liqueur, cranberry and lime: tart, pink and very 1990s.',
     glass: 'martini',
@@ -390,6 +419,7 @@ export const DRINKS: Drink[] = [
   {
     id: 'sidecar',
     name: 'Sidecar',
+    origin: { country: 'FR', place: 'Paris', note: 'London also claims it.' },
     category: 'Sours',
     description: 'Cognac, orange liqueur and lemon with a sugared rim. Elegant and gently sweet.',
     glass: 'coupe',
@@ -419,6 +449,7 @@ export const DRINKS: Drink[] = [
   {
     id: 'pisco-sour',
     name: 'Pisco Sour',
+    origin: { country: 'PE', place: 'Lima', note: 'Chile also claims it as a national drink.' },
     category: 'Sours',
     description: "Peru's national drink: pisco, lime and sugar under a thick egg-white foam with bitters on top.",
     glass: 'coupe',
@@ -450,6 +481,7 @@ export const DRINKS: Drink[] = [
   {
     id: 'french-75',
     name: 'French 75',
+    origin: { country: 'FR', place: 'Paris' },
     category: 'Sparkling',
     description: 'A gin sour topped with Champagne. Festive and dangerously easy to drink.',
     glass: 'flute',
@@ -480,6 +512,7 @@ export const DRINKS: Drink[] = [
   {
     id: 'gin-tonic',
     name: 'Gin & Tonic',
+    origin: { country: 'GB', note: 'Born in British India, where tonic was taken against malaria.' },
     category: 'Highballs',
     description: 'Gin and tonic over plenty of ice. Simple, but the details (cold glass, fresh tonic) matter.',
     glass: 'highball',
@@ -505,6 +538,7 @@ export const DRINKS: Drink[] = [
   {
     id: 'tom-collins',
     name: 'Tom Collins',
+    origin: { country: 'GB', place: 'London' },
     category: 'Highballs',
     description: 'Essentially a fizzy gin lemonade, served tall over ice.',
     glass: 'collins',
@@ -535,6 +569,7 @@ export const DRINKS: Drink[] = [
   {
     id: 'mojito',
     name: 'Mojito',
+    origin: { country: 'CU', place: 'Havana' },
     category: 'Highballs',
     description: 'Rum, lime, sugar and mint over crushed ice, topped with soda. Very refreshing.',
     glass: 'highball',
@@ -570,6 +605,7 @@ export const DRINKS: Drink[] = [
   {
     id: 'moscow-mule',
     name: 'Moscow Mule',
+    origin: { country: 'US', region: 'CA', place: 'Los Angeles' },
     category: 'Highballs',
     description: 'Vodka, spicy ginger beer and lime, served in an ice-cold copper mug.',
     glass: 'copper-mug',
@@ -599,6 +635,7 @@ export const DRINKS: Drink[] = [
   {
     id: 'dark-n-stormy',
     name: "Dark 'n' Stormy",
+    origin: { country: 'BM' },
     category: 'Highballs',
     description: 'Ginger beer with a float of dark rum: the dark cloud layer over a pale base is the whole point.',
     glass: 'highball',
@@ -628,6 +665,7 @@ export const DRINKS: Drink[] = [
   {
     id: 'cuba-libre',
     name: 'Cuba Libre',
+    origin: { country: 'CU', place: 'Havana' },
     category: 'Highballs',
     description: 'A rum and Coke with lime, which does more than you would expect.',
     glass: 'highball',
@@ -654,6 +692,7 @@ export const DRINKS: Drink[] = [
   {
     id: 'paloma',
     name: 'Paloma',
+    origin: { country: 'MX' },
     category: 'Highballs',
     description: "Tequila and grapefruit soda with lime. Mexico's favorite tequila highball.",
     glass: 'highball',
@@ -684,6 +723,7 @@ export const DRINKS: Drink[] = [
   {
     id: 'bloody-mary',
     name: 'Bloody Mary',
+    origin: { country: 'FR', place: 'Paris', note: "Harry's New York Bar; later reworked at the St. Regis in New York." },
     category: 'Highballs',
     description: 'Vodka and spiced tomato juice. The classic brunch drink, and every bartender has a house version.',
     glass: 'pint',
@@ -717,6 +757,7 @@ export const DRINKS: Drink[] = [
   {
     id: 'mint-julep',
     name: 'Mint Julep',
+    origin: { country: 'US', region: 'KY', note: 'The official drink of the Kentucky Derby.' },
     category: 'Spirit-Forward',
     description: 'Bourbon, sugar and mint over a mound of crushed ice in a frosty silver cup. The Kentucky Derby drink.',
     glass: 'julep-cup',
@@ -743,6 +784,7 @@ export const DRINKS: Drink[] = [
   {
     id: 'caipirinha',
     name: 'Caipirinha',
+    origin: { country: 'BR' },
     category: 'Sours',
     description: "Brazil's national cocktail: cachaça with lime chunks muddled with sugar.",
     glass: 'rocks',
@@ -773,6 +815,7 @@ export const DRINKS: Drink[] = [
   {
     id: 'pina-colada',
     name: 'Piña Colada',
+    origin: { country: 'PR', place: 'San Juan' },
     category: 'Tiki & Tropical',
     description: 'Rum, coconut and pineapple blended until creamy. A whole beach holiday in a glass.',
     glass: 'hurricane',
@@ -803,6 +846,7 @@ export const DRINKS: Drink[] = [
   {
     id: 'mai-tai',
     name: 'Mai Tai',
+    origin: { country: 'US', region: 'CA', place: 'Oakland', note: "Trader Vic's, 1944 (Don the Beachcomber in LA also claimed it)." },
     category: 'Tiki & Tropical',
     description: 'Aged rum, lime, orange liqueur and orgeat. The best-known tiki classic, nutty and strong.',
     glass: 'rocks',
@@ -839,6 +883,7 @@ export const DRINKS: Drink[] = [
   {
     id: 'aperol-spritz',
     name: 'Aperol Spritz',
+    origin: { country: 'IT', place: 'Veneto' },
     category: 'Sparkling',
     description: 'Prosecco, Aperol and a splash of soda. Bittersweet, bright orange and low in alcohol.',
     glass: 'wine',
@@ -865,6 +910,7 @@ export const DRINKS: Drink[] = [
   {
     id: 'champagne',
     name: 'Glass of Champagne',
+    origin: { country: 'FR', place: 'Champagne' },
     category: 'Sparkling',
     description: 'Champagne or any good sparkling wine, served well chilled in a flute.',
     glass: 'flute',
@@ -889,6 +935,7 @@ export const DRINKS: Drink[] = [
   {
     id: 'whisky-neat',
     name: 'Whisky, Neat',
+    origin: { country: 'GB', place: 'Scotland' },
     category: 'Neat & Simple',
     description: 'A measure of good Scotch in a nosing glass, with an optional drop of water to open up the aroma.',
     glass: 'glencairn',
@@ -930,6 +977,7 @@ export const DRINKS: Drink[] = [
   {
     id: 'lager',
     name: 'Pint of Lager',
+    origin: { country: 'DE', note: 'Lager brewing comes from Bavaria; Pilsner from Plzeň, Czechia.' },
     category: 'Neat & Simple',
     description: 'Crisp, cold lager with a proper two-finger head of foam.',
     glass: 'pint',
@@ -955,6 +1003,7 @@ export const DRINKS: Drink[] = [
   {
     id: 'tequila-shot',
     name: 'Tequila Shot',
+    origin: { country: 'MX', place: 'Jalisco' },
     category: 'Neat & Simple',
     description: 'Lick the salt, take the shot, bite the lime.',
     glass: 'shot',
@@ -982,5 +1031,28 @@ export const DRINKS: Drink[] = [
 ];
 
 export const DRINK_BY_ID: Record<string, Drink> = Object.fromEntries(DRINKS.map((d) => [d.id, d]));
+
+export const GLASS_TYPES = Object.keys(GLASS_NAMES) as GlassType[];
+export const ICE_TYPES = Object.keys(ICE_NAMES) as IceType[];
+export const METHODS: Drink['method'][] = ['Stirred', 'Shaken', 'Built', 'Muddled', 'Blended', 'Poured'];
+export const GARNISH_TYPES: GarnishType[] = [
+  'orange-peel',
+  'lemon-twist',
+  'orange-wheel',
+  'lime-wheel',
+  'lemon-wheel',
+  'lime-wedge',
+  'lemon-wedge',
+  'pineapple-wedge',
+  'cherry',
+  'olive',
+  'mint-sprig',
+  'salt-rim',
+  'sugar-rim',
+  'umbrella',
+  'coffee-beans',
+  'celery',
+  'bitters-drops',
+];
 
 export const CATEGORIES: Category[] = ['Spirit-Forward', 'Sours', 'Highballs', 'Tiki & Tropical', 'Sparkling', 'Neat & Simple'];

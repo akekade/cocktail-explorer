@@ -96,8 +96,41 @@ export const INGREDIENT_BY_ID: Record<string, Ingredient> = Object.fromEntries(
   INGREDIENTS.map((i) => [i.id, i]),
 );
 
+/** Prefix for ingredients that came from user-added drinks and aren't in the catalog. */
+export const CUSTOM_PREFIX = 'x:';
+
+export function isCustomIngredient(id: string): boolean {
+  return id.startsWith(CUSTOM_PREFIX);
+}
+
+export function customIngredientId(name: string): string {
+  const slug = name
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+  return CUSTOM_PREFIX + (slug || 'ingredient');
+}
+
+/**
+ * Register off-catalog ingredients (from user drinks) so names resolve everywhere.
+ * They go into INGREDIENT_BY_ID so the matcher and lookups treat them like any other id,
+ * but not into INGREDIENTS, which is the built-in catalog shown on the shelf.
+ */
+export function registerCustomIngredients(items: { id: string; name: string }[]): void {
+  for (const { id, name } of items) {
+    if (!isCustomIngredient(id) || INGREDIENT_BY_ID[id]) continue;
+    INGREDIENT_BY_ID[id] = { id, name, category: 'Pantry' };
+  }
+}
+
+export function customIngredients(): Ingredient[] {
+  return Object.values(INGREDIENT_BY_ID).filter((i) => isCustomIngredient(i.id));
+}
+
 export function ingredientName(id: string): string {
-  return INGREDIENT_BY_ID[id]?.name ?? id;
+  return INGREDIENT_BY_ID[id]?.name ?? (isCustomIngredient(id) ? id.slice(CUSTOM_PREFIX.length).replace(/-/g, ' ') : id);
 }
 
 /** Search the catalog by name or alias, best matches first. */
@@ -105,7 +138,7 @@ export function searchIngredients(query: string, exclude: string[] = []): Ingred
   const q = query.trim().toLowerCase();
   if (!q) return [];
   const scored: { ing: Ingredient; score: number }[] = [];
-  for (const ing of INGREDIENTS) {
+  for (const ing of [...INGREDIENTS, ...customIngredients()]) {
     if (exclude.includes(ing.id)) continue;
     const names = [ing.name.toLowerCase(), ...(ing.aliases ?? [])];
     let best = Infinity;

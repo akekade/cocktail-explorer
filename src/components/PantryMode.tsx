@@ -1,22 +1,24 @@
 import { useMemo, useState } from 'react';
-import { INGREDIENTS, ingredientName, searchIngredients, type IngredientCategory } from '../data/ingredients';
+import { INGREDIENTS, ingredientName, isCustomIngredient, searchIngredients, type IngredientCategory } from '../data/ingredients';
 import { groupMatches, normalizeIngredient, type DrinkMatch } from '../lib/matcher';
+import type { Drink } from '../data/drinks';
 
 interface Props {
+  drinks: Drink[];
   pantry: string[];
   setPantry: (ids: string[]) => void;
   selectedId: string;
   onSelect: (id: string) => void;
 }
 
-export function PantryMode({ pantry, setPantry, selectedId, onSelect }: Props) {
+export function PantryMode({ drinks, pantry, setPantry, selectedId, onSelect }: Props) {
   const [text, setText] = useState('');
   const [highlight, setHighlight] = useState(0);
   const [showCatalog, setShowCatalog] = useState(pantry.length === 0);
   const [notFound, setNotFound] = useState<string | null>(null);
 
   const suggestions = useMemo(() => searchIngredients(text, pantry).slice(0, 7), [text, pantry]);
-  const results = useMemo(() => groupMatches(pantry), [pantry]);
+  const results = useMemo(() => groupMatches(pantry, drinks), [pantry, drinks]);
 
   const add = (ids: string[]) => {
     const next = [...pantry];
@@ -55,13 +57,17 @@ export function PantryMode({ pantry, setPantry, selectedId, onSelect }: Props) {
   };
 
   const grouped = useMemo(() => {
-    const g = new Map<IngredientCategory, typeof INGREDIENTS>();
+    const g = new Map<IngredientCategory | 'From your drinks', { id: string; name: string }[]>();
     for (const ing of INGREDIENTS) {
       if (!g.has(ing.category)) g.set(ing.category, []);
       g.get(ing.category)!.push(ing);
     }
+    // off-catalog ingredients used by drinks you added (e.g. mezcal), so you can tick them too
+    const custom = new Map<string, string>();
+    for (const d of drinks) for (const i of d.ingredients) if (isCustomIngredient(i.id)) custom.set(i.id, ingredientName(i.id));
+    if (custom.size) g.set('From your drinks', [...custom].map(([id, name]) => ({ id, name })).sort((a, b) => a.name.localeCompare(b.name)));
     return [...g.entries()];
-  }, []);
+  }, [drinks]);
 
   return (
     <div className="pantry">
