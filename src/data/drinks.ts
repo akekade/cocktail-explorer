@@ -1,3 +1,5 @@
+import { CLASSIC_DRINKS } from './classicDrinks';
+
 export type GlassType =
   | 'rocks'
   | 'highball'
@@ -1028,6 +1030,7 @@ export const DRINKS: Drink[] = [
       layers: [{ label: 'Tequila blanco', ids: ['tequila'], color: '#f3f1e2', portion: 1, opacity: 0.35 }],
     },
   },
+  ...CLASSIC_DRINKS,
 ];
 
 export const DRINK_BY_ID: Record<string, Drink> = Object.fromEntries(DRINKS.map((d) => [d.id, d]));

@@ -33,6 +33,9 @@ export const INGREDIENTS: Ingredient[] = [
   { id: 'cachaca', name: 'Cachaça', category: 'Spirits', aliases: ['cachaca'] },
   { id: 'pisco', name: 'Pisco', category: 'Spirits' },
   { id: 'cognac', name: 'Cognac', category: 'Spirits', aliases: ['brandy'] },
+  { id: 'irish-whiskey', name: 'Irish Whiskey', category: 'Spirits', aliases: ['irish', 'jameson'] },
+  { id: 'mezcal', name: 'Mezcal', category: 'Spirits', aliases: ['mescal'] },
+  { id: 'absinthe', name: 'Absinthe', category: 'Spirits', aliases: ['pastis', 'herbsaint', 'pernod', 'ricard'] },
 
   // Liqueurs & vermouth
   { id: 'campari', name: 'Campari', category: 'Liqueurs & Vermouth' },
@@ -41,20 +44,42 @@ export const INGREDIENTS: Ingredient[] = [
   { id: 'dry-vermouth', name: 'Dry Vermouth', category: 'Liqueurs & Vermouth', aliases: ['white vermouth', 'vermouth'] },
   { id: 'triple-sec', name: 'Triple Sec', category: 'Liqueurs & Vermouth', aliases: ['cointreau', 'orange liqueur', 'curacao', 'grand marnier'] },
   { id: 'coffee-liqueur', name: 'Coffee Liqueur', category: 'Liqueurs & Vermouth', aliases: ['kahlua'] },
+  { id: 'maraschino', name: 'Maraschino Liqueur', category: 'Liqueurs & Vermouth', aliases: ['luxardo', 'maraschino'] },
+  { id: 'cherry-liqueur', name: 'Cherry Liqueur', category: 'Liqueurs & Vermouth', aliases: ['cherry heering', 'cherry brandy'] },
+  { id: 'amaretto', name: 'Amaretto', category: 'Liqueurs & Vermouth', aliases: ['disaronno', 'almond liqueur'] },
+  { id: 'irish-cream', name: 'Irish Cream', category: 'Liqueurs & Vermouth', aliases: ['baileys', 'cream liqueur'] },
+  { id: 'drambuie', name: 'Drambuie', category: 'Liqueurs & Vermouth' },
+  { id: 'benedictine', name: 'Bénédictine', category: 'Liqueurs & Vermouth', aliases: ['benedictine', 'dom benedictine'] },
+  { id: 'green-chartreuse', name: 'Green Chartreuse', category: 'Liqueurs & Vermouth', aliases: ['chartreuse'] },
+  { id: 'yellow-chartreuse', name: 'Yellow Chartreuse', category: 'Liqueurs & Vermouth' },
+  { id: 'galliano', name: 'Galliano', category: 'Liqueurs & Vermouth' },
+  { id: 'lillet-blanc', name: 'Lillet Blanc', category: 'Liqueurs & Vermouth', aliases: ['lillet', 'cocchi americano'] },
+  { id: 'amaro-nonino', name: 'Amaro Nonino', category: 'Liqueurs & Vermouth', aliases: ['amaro', 'nonino'] },
+  { id: 'fernet', name: 'Fernet-Branca', category: 'Liqueurs & Vermouth', aliases: ['fernet', 'fernet branca'] },
+  { id: 'creme-de-cacao', name: 'Crème de Cacao', category: 'Liqueurs & Vermouth', aliases: ['creme de cacao', 'chocolate liqueur'] },
+  { id: 'creme-de-menthe', name: 'Crème de Menthe', category: 'Liqueurs & Vermouth', aliases: ['creme de menthe', 'mint liqueur'] },
+  { id: 'creme-de-cassis', name: 'Crème de Cassis', category: 'Liqueurs & Vermouth', aliases: ['creme de cassis', 'cassis', 'blackcurrant liqueur'] },
+  { id: 'creme-de-violette', name: 'Crème de Violette', category: 'Liqueurs & Vermouth', aliases: ['creme de violette', 'violet liqueur'] },
+  { id: 'blackberry-liqueur', name: 'Blackberry Liqueur', category: 'Liqueurs & Vermouth', aliases: ['creme de mure', 'crème de mûre'] },
+  { id: 'peach-schnapps', name: 'Peach Schnapps', category: 'Liqueurs & Vermouth', aliases: ['peach liqueur'] },
 
   // Wine & beer
   { id: 'champagne', name: 'Champagne', category: 'Wine & Beer', aliases: ['sparkling wine', 'cava'] },
   { id: 'prosecco', name: 'Prosecco', category: 'Wine & Beer' },
   { id: 'red-wine', name: 'Red Wine', category: 'Wine & Beer', aliases: ['wine', 'cabernet', 'merlot', 'pinot noir'] },
+  { id: 'white-wine', name: 'Dry White Wine', category: 'Wine & Beer', aliases: ['white wine', 'sauvignon blanc', 'aligote'] },
   { id: 'lager', name: 'Lager', category: 'Wine & Beer', aliases: ['beer', 'pilsner'] },
 
   // Mixers
   { id: 'soda-water', name: 'Soda Water', category: 'Mixers', aliases: ['club soda', 'sparkling water', 'seltzer'] },
   { id: 'tonic', name: 'Tonic Water', category: 'Mixers', aliases: ['tonic'] },
   { id: 'ginger-beer', name: 'Ginger Beer', category: 'Mixers' },
+  { id: 'ginger-ale', name: 'Ginger Ale', category: 'Mixers' },
   { id: 'cola', name: 'Cola', category: 'Mixers', aliases: ['coke', 'coca cola', 'pepsi'] },
   { id: 'grapefruit-soda', name: 'Grapefruit Soda', category: 'Mixers', aliases: ['squirt', 'jarritos'] },
   { id: 'espresso', name: 'Espresso', category: 'Mixers', aliases: ['coffee'] },
+  { id: 'hot-coffee', name: 'Brewed Coffee', category: 'Mixers', aliases: ['drip coffee', 'hot coffee'] },
+  { id: 'clamato', name: 'Clamato', category: 'Mixers', aliases: ['clam juice', 'tomato cocktail'] },
   { id: 'coconut-cream', name: 'Cream of Coconut', category: 'Mixers', aliases: ['coconut cream', 'coco lopez'] },
 
   // Juices
@@ -63,15 +88,25 @@ export const INGREDIENTS: Ingredient[] = [
   { id: 'cranberry-juice', name: 'Cranberry Juice', category: 'Juices', aliases: ['cranberry'] },
   { id: 'pineapple-juice', name: 'Pineapple Juice', category: 'Juices' },
   { id: 'tomato-juice', name: 'Tomato Juice', category: 'Juices' },
+  { id: 'orange-juice', name: 'Orange Juice', category: 'Juices', aliases: ['oj'], satisfiedBy: ['orange'] },
+  { id: 'grapefruit-juice', name: 'Grapefruit Juice', category: 'Juices', satisfiedBy: ['grapefruit'] },
+  { id: 'passion-fruit', name: 'Passion Fruit Purée', category: 'Juices', aliases: ['passion fruit', 'passion fruit juice', 'passionfruit'] },
+  { id: 'peach-puree', name: 'White Peach Purée', category: 'Juices', aliases: ['peach puree', 'peach nectar'] },
 
   // Sweeteners
   { id: 'simple-syrup', name: 'Simple Syrup', category: 'Sweeteners', aliases: ['sugar syrup'], satisfiedBy: ['sugar'] },
   { id: 'sugar', name: 'Sugar', category: 'Sweeteners', aliases: ['sugar cube', 'white sugar', 'caster sugar'] },
   { id: 'orgeat', name: 'Orgeat', category: 'Sweeteners', aliases: ['almond syrup'] },
+  { id: 'grenadine', name: 'Grenadine', category: 'Sweeteners', aliases: ['pomegranate syrup'] },
+  { id: 'honey', name: 'Honey', category: 'Sweeteners' },
+  { id: 'honey-syrup', name: 'Honey Syrup', category: 'Sweeteners', satisfiedBy: ['honey'] },
+  { id: 'agave-syrup', name: 'Agave Syrup', category: 'Sweeteners', aliases: ['agave nectar', 'agave'] },
+  { id: 'raspberry-syrup', name: 'Raspberry Syrup', category: 'Sweeteners' },
 
   // Bitters
   { id: 'angostura', name: 'Angostura Bitters', category: 'Bitters', aliases: ['bitters', 'aromatic bitters'] },
   { id: 'orange-bitters', name: 'Orange Bitters', category: 'Bitters' },
+  { id: 'peychauds', name: "Peychaud's Bitters", category: 'Bitters', aliases: ['peychaud', 'peychauds'] },
 
   // Fruit & herbs
   { id: 'lime', name: 'Limes', category: 'Fruit & Herbs', aliases: ['lime'] },
@@ -82,6 +117,9 @@ export const INGREDIENTS: Ingredient[] = [
   { id: 'olive', name: 'Olives', category: 'Fruit & Herbs', aliases: ['olive'] },
   { id: 'celery', name: 'Celery', category: 'Fruit & Herbs' },
   { id: 'pineapple', name: 'Pineapple', category: 'Fruit & Herbs' },
+  { id: 'grapefruit', name: 'Grapefruit', category: 'Fruit & Herbs' },
+  { id: 'blackberries', name: 'Blackberries', category: 'Fruit & Herbs', aliases: ['blackberry'] },
+  { id: 'ginger', name: 'Fresh Ginger', category: 'Fruit & Herbs', aliases: ['ginger root'] },
 
   // Pantry
   { id: 'egg-white', name: 'Egg White', category: 'Pantry', aliases: ['egg', 'eggs'] },
@@ -90,6 +128,10 @@ export const INGREDIENTS: Ingredient[] = [
   { id: 'worcestershire', name: 'Worcestershire Sauce', category: 'Pantry', aliases: ['worcestershire'] },
   { id: 'hot-sauce', name: 'Hot Sauce', category: 'Pantry', aliases: ['tabasco'] },
   { id: 'coffee-beans', name: 'Coffee Beans', category: 'Pantry' },
+  { id: 'cream', name: 'Heavy Cream', category: 'Pantry', aliases: ['cream', 'double cream', 'whipping cream', 'light cream'] },
+  { id: 'nutmeg', name: 'Nutmeg', category: 'Pantry' },
+  { id: 'orange-flower-water', name: 'Orange Flower Water', category: 'Pantry', aliases: ['orange blossom water'] },
+  { id: 'celery-salt', name: 'Celery Salt', category: 'Pantry' },
 ];
 
 export const INGREDIENT_BY_ID: Record<string, Ingredient> = Object.fromEntries(

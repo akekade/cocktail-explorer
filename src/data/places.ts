@@ -14,6 +14,7 @@ export const COUNTRIES: Record<string, CountryInfo> = {
   AR: { name: 'Argentina', numeric: '032' },
   AT: { name: 'Austria', numeric: '040' },
   BB: { name: 'Barbados', numeric: '052' },
+  BE: { name: 'Belgium', numeric: '056' },
   BM: { name: 'Bermuda', numeric: '060' },
   BO: { name: 'Bolivia', numeric: '068' },
   BR: { name: 'Brazil', numeric: '076' },

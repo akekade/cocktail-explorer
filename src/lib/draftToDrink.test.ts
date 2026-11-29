@@ -6,13 +6,13 @@ import { matchDrinks } from './matcher';
 
 const base: Draft = {
   name: 'Smoky Paloma',
-  description: 'A paloma with mezcal.',
+  description: 'A paloma with sotol.',
   category: 'Highballs',
   glass: 'highball',
   ice: 'cubes',
   method: 'Built',
   ingredients: [
-    { name: 'Mezcal', amount: '2 oz', catalogId: null, optional: false },
+    { name: 'Sotol', amount: '2 oz', catalogId: null, optional: false },
     { name: 'Lime juice', amount: '½ oz', catalogId: 'lime-juice', optional: false },
     { name: 'Grapefruit soda', amount: 'top', catalogId: null, optional: false },
   ],
@@ -20,7 +20,7 @@ const base: Draft = {
   steps: ['Build over ice.', 'Top with soda.'],
   visual: {
     fill: 0.85,
-    layers: [{ label: 'Paloma', color: '#f2c9b8', portion: 1, opacity: 0.7, ingredientNames: ['Mezcal', 'Lime juice', 'Grapefruit soda'] }],
+    layers: [{ label: 'Paloma', color: '#f2c9b8', portion: 1, opacity: 0.7, ingredientNames: ['Sotol', 'Lime juice', 'Grapefruit soda'] }],
     bubbles: true,
   },
   origin: { country: 'mx', region: null, place: 'Oaxaca' },
@@ -31,9 +31,9 @@ const base: Draft = {
 describe('draftToDrink', () => {
   it('maps catalog ingredients, aliases and custom ones', () => {
     const { drink, customNames } = draftToDrink(base);
-    expect(drink.ingredients.map((i) => i.id)).toEqual(['x:mezcal', 'lime-juice', 'grapefruit-soda']);
-    expect(customNames).toEqual([{ id: 'x:mezcal', name: 'Mezcal' }]);
-    expect(drink.visual.layers[0].ids).toEqual(['x:mezcal', 'lime-juice', 'grapefruit-soda']);
+    expect(drink.ingredients.map((i) => i.id)).toEqual(['x:sotol', 'lime-juice', 'grapefruit-soda']);
+    expect(customNames).toEqual([{ id: 'x:sotol', name: 'Sotol' }]);
+    expect(drink.visual.layers[0].ids).toEqual(['x:sotol', 'lime-juice', 'grapefruit-soda']);
     expect(drink.origin).toEqual({ country: 'MX', place: 'Oaxaca' });
     expect(drink.source?.kind).toBe('user');
     expect(drink.id).toMatch(/^u-smoky-paloma-[a-z0-9]{1,4}$/);
@@ -75,10 +75,10 @@ describe('custom ingredients in the pantry', () => {
   it('a user drink with an off-catalog ingredient matches once you have it', () => {
     const { drink, customNames } = draftToDrink(base);
     registerCustomIngredients(customNames);
-    expect(ingredientName('x:mezcal')).toBe('Mezcal');
+    expect(ingredientName('x:sotol')).toBe('Sotol');
     const without = matchDrinks(['lime-juice', 'grapefruit-soda'], [drink])[0];
-    expect(without.missing.map((i) => i.id)).toEqual(['x:mezcal']);
-    const withIt = matchDrinks(['lime-juice', 'grapefruit-soda', 'x:mezcal'], [drink])[0];
+    expect(without.missing.map((i) => i.id)).toEqual(['x:sotol']);
+    const withIt = matchDrinks(['lime-juice', 'grapefruit-soda', 'x:sotol'], [drink])[0];
     expect(withIt.missing).toEqual([]);
   });
 });

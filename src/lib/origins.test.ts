@@ -26,7 +26,7 @@ describe('origin data', () => {
 
 describe('drinksForPlace', () => {
   it('finds library drinks by country', () => {
-    expect(ids(drinksForPlace(DRINKS, 'MX'))).toEqual(['margarita', 'paloma', 'tequila-shot']);
+    expect(ids(drinksForPlace(DRINKS, 'MX'))).toEqual(['margarita', 'michelada', 'paloma', 'tequila-shot']);
   });
 
   it('includes every state when the US is chosen', () => {
@@ -42,22 +42,27 @@ describe('drinksForPlace', () => {
 });
 
 describe('extrasForPlace', () => {
+  it('has no extras left for a state the library fully covers', () => {
+    expect(extrasForPlace(DRINKS, 'US', 'LA')).toEqual([]);
+    expect(drinksForPlace(DRINKS, 'US', 'LA').map((d) => d.name)).toContain('Sazerac');
+  });
+
   it('lists famous drinks for a state', () => {
-    expect(extrasForPlace(DRINKS, 'US', 'LA').map((x) => x.name)).toContain('Sazerac');
+    expect(extrasForPlace(DRINKS, 'US', 'NY').map((x) => x.name)).toContain('Brooklyn');
   });
 
   it('drops an extra once the library has a drink with that name', () => {
-    const added: Drink = { ...DRINKS[0], id: 'u-sazerac', name: 'Sazerac', origin: { country: 'US', region: 'LA' } };
-    const names = extrasForPlace([...DRINKS, added], 'US', 'LA').map((x) => x.name);
-    expect(names).not.toContain('Sazerac');
-    expect(names).toContain('Hurricane');
+    const added: Drink = { ...DRINKS[0], id: 'u-brooklyn', name: 'Brooklyn', origin: { country: 'US', region: 'NY' } };
+    const names = extrasForPlace([...DRINKS, added], 'US', 'NY').map((x) => x.name);
+    expect(names).not.toContain('Brooklyn');
+    expect(names).toContain('Bronx');
   });
 });
 
 describe('placeCounts', () => {
   it('counts library drinks and extras per country and per state', () => {
     const c = placeCounts(DRINKS);
-    expect(c.MX.library).toBe(3);
+    expect(c.MX.library).toBe(4);
     expect(c.MX.extras).toBeGreaterThan(0);
     expect(c['US-KY'].library).toBe(2);
     expect(c.US.library).toBeGreaterThanOrEqual(c['US-KY'].library + c['US-CA'].library);
