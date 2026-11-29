@@ -124,7 +124,8 @@ export function Ice({ layout, part, handlers, active }: Props) {
       new THREE.MeshPhysicalMaterial({
         color: '#f2faff',
         transparent: true,
-        opacity: 0.45,
+        // low enough that the drink's color shows through the cubes
+        opacity: 0.3,
         roughness: 0.12,
         clearcoat: 1,
         envMapIntensity: 1.6,

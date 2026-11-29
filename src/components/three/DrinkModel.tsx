@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { Drink } from '../../data/drinks';
 import type { DrinkParts } from '../../lib/drinkParts';
+import { layerTurbidity } from '../../lib/liquidLook';
 import { Glass } from './Glass';
 import { Liquid } from './Liquid';
 import { Ice, layoutIce } from './Ice';
@@ -26,6 +27,7 @@ export function DrinkModel({ drink, parts, activeKey, handlers }: Props) {
   const finalTop = floor + (rimY(profile) - floor) * drink.visual.fill;
 
   const ice = useMemo(() => layoutIce(profile, drink.ice, finalTop), [profile, drink.ice, finalTop]);
+  const turbidity = useMemo(() => drink.visual.layers.map((l) => layerTurbidity(drink, l)), [drink]);
   const surface = Math.max(finalTop, drink.ice === 'crushed' || drink.ice === 'cubes' ? ice.topY : finalTop);
 
   // pour animation: rebuild the liquid geometry in coarse steps as it fills
@@ -57,6 +59,7 @@ export function DrinkModel({ drink, parts, activeKey, handlers }: Props) {
       <Liquid
         profile={profile}
         layers={drink.visual.layers}
+        turbidity={turbidity}
         topY={liquidTop}
         parts={parts.layers}
         handlers={handlers}

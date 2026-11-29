@@ -28,7 +28,8 @@ export function Glass({ profile, part, handlers, active }: Props) {
         return new THREE.MeshPhysicalMaterial({
           color: '#ffffff',
           transparent: true,
-          opacity: 0.13,
+          // real glass is almost invisible face-on; the reflections and edges are what show it
+          opacity: 0.07,
           roughness: 0.03,
           metalness: 0,
           clearcoat: 1,

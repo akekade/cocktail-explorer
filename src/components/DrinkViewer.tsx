@@ -83,6 +83,7 @@ export function DrinkViewer({ drink, parts, selected, onSelect }: Props) {
           }
         }}
       >
+        <Backdrop />
         <ambientLight intensity={0.35} />
         <directionalLight position={[3, 5, 2]} intensity={1.6} castShadow shadow-mapSize={[1024, 1024]} />
         <directionalLight position={[-4, 2, -3]} intensity={0.6} color="#ffb780" />
@@ -206,6 +207,38 @@ export function DrinkViewer({ drink, parts, selected, onSelect }: Props) {
 }
 
 /** Frame each glass nicely when the drink changes, then hand control back to the user. */
+/**
+ * Paint the same radial gradient as the page behind the scene, inside WebGL. Liquids are rendered with
+ * light transmission, which can only show what the renderer itself drew behind them; with a see-through
+ * canvas they'd show nothing where the CSS background is.
+ */
+function Backdrop() {
+  const scene = useThree((s) => s.scene);
+  useEffect(() => {
+    const c = document.createElement('canvas');
+    c.width = 512;
+    c.height = 512;
+    const g = c.getContext('2d');
+    if (!g) return;
+    // matches .center in styles.css: ellipse at 50% 40%, #3a2a24 → #1d1517 (55%) → #100d0f
+    const grad = g.createRadialGradient(256, 205, 0, 256, 205, 362);
+    grad.addColorStop(0, '#3a2a24');
+    grad.addColorStop(0.55, '#1d1517');
+    grad.addColorStop(1, '#100d0f');
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 512, 512);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const prev = scene.background;
+    scene.background = tex;
+    return () => {
+      scene.background = prev;
+      tex.dispose();
+    };
+  }, [scene]);
+  return null;
+}
+
 function CameraRig({ drink }: { drink: Drink }) {
   const { camera, controls, size } = useThree() as {
     camera: THREE.PerspectiveCamera;
