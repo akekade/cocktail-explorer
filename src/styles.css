@@ -45,6 +45,7 @@ button {
   background: none;
   border: none;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 ul,
 ol {
@@ -62,13 +63,14 @@ ol {
     'top top top'
     'left center right';
   height: 100vh;
+  height: 100dvh;
 }
 .topbar {
   grid-area: top;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 20px;
+  padding: 0 max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left));
   border-bottom: 1px solid var(--line);
   background: var(--panel);
 }
@@ -836,6 +838,7 @@ input[type='range'] {
 .modal {
   width: min(560px, 100%);
   max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
   overflow-y: auto;
   background: var(--panel);
   border: 1px solid var(--line);
@@ -1256,10 +1259,12 @@ input[type='range'] {
       'right right';
     height: auto;
     min-height: 100vh;
+    min-height: 100dvh;
   }
   .left,
   .center {
     height: calc(100vh - 56px);
+    height: calc(100dvh - 56px);
   }
   .right {
     border-left: none;
@@ -1276,13 +1281,14 @@ input[type='range'] {
       'right';
   }
   .topbar {
-    padding: 0 16px;
+    padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
   }
   .brand {
     font-size: 17px;
   }
   .center {
     height: 60vh;
+    height: 60svh;
   }
   .left {
     height: auto;
@@ -1291,10 +1297,17 @@ input[type='range'] {
     border-top: 1px solid var(--line);
   }
   .right {
-    padding: 20px 16px 40px;
+    padding: 20px 16px calc(40px + env(safe-area-inset-bottom));
   }
+  /* keep the part card clear of the "What's inside?" button */
   .part-card {
+    top: auto;
+    bottom: 52px;
+    min-width: 0;
     max-width: calc(100% - 32px);
+  }
+  .inside-popover {
+    max-height: calc(100% - 70px);
   }
 }
 
@@ -1356,5 +1369,46 @@ input[type='range'] {
   }
   .map-title {
     font-size: 15px;
+  }
+}
+
+/* ───── touch screens ───── */
+.hint-touch {
+  display: none;
+}
+@media (hover: none) {
+  /* hover tooltips never clear on touch; a tap already selects */
+  .tooltip,
+  .map-tip {
+    display: none;
+  }
+  .hint-mouse {
+    display: none;
+  }
+  .hint-touch {
+    display: inline;
+  }
+}
+@media (pointer: coarse) {
+  /* 16px stops iOS Safari zooming in when a field gets focus */
+  .search,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  .icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+  .map-zoom .btn {
+    width: 40px;
+    height: 40px;
+  }
+  .pchip button {
+    width: 28px;
+    height: 28px;
+  }
+  .chip {
+    padding: 6px 12px;
   }
 }

@@ -20,5 +20,10 @@ function draftDrinkApi(): Plugin {
 }
 
 export default defineConfig({
+  // GitHub Pages serves the app from /<repo>/; the deploy workflow sets BASE_PATH.
+  base: process.env.BASE_PATH || '/',
   plugins: [react(), draftDrinkApi()],
+  // Listen on every interface so a phone on the same Wi-Fi can open the app. Fixed ports keep firewall rules valid.
+  server: { host: true, port: 5173, strictPort: true },
+  preview: { host: true, port: 4173, strictPort: true },
 });

@@ -122,7 +122,10 @@ export function DrinkViewer({ drink, parts, selected, onSelect }: Props) {
         <CameraRig drink={drink} />
       </Canvas>
 
-      <div className="viewer-hint">Drag to spin · Scroll to zoom · Click any part</div>
+      <div className="viewer-hint">
+        <span className="hint-mouse">Drag to spin · Scroll to zoom · Click any part</span>
+        <span className="hint-touch">Drag to spin · Pinch to zoom · Tap any part</span>
+      </div>
 
       <button className="inside-btn" onClick={() => setInsideOpen((o) => !o)}>
         {insideOpen ? 'Close' : "What's inside?"}

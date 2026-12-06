@@ -54,7 +54,7 @@ async function requestDraft(body: DraftRequest, signal: AbortSignal): Promise<Dr
     throw new Error("Couldn't reach the recipe server. Is the dev server running?");
   }
   const data = (await res.json().catch(() => null)) as DraftResponse | null;
-  if (!data) throw new Error(res.status === 404 ? 'The recipe server route is missing. Run the app with `npm run dev`.' : 'The server sent an unexpected response.');
+  if (!data) throw new Error(res.status === 404 ? "Photo scanning needs the local server, so it doesn't work on the hosted site. Run the app with `npm run dev`, or fill the recipe in by hand." : 'The server sent an unexpected response.');
   if ('error' in data) throw new Error(data.message);
   return data.draft;
 }
