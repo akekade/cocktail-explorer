@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { CATEGORIES, GARNISH_TYPES, GLASS_NAMES, GLASS_TYPES, ICE_NAMES, ICE_TYPES, METHODS, type Drink } from '../data/drinks';
 import { INGREDIENTS } from '../data/ingredients';
 import { COUNTRIES, US_STATES } from '../data/places';
-import type { Draft, DraftRequest, DraftResponse } from '../lib/draftSchema';
+import { requestDraft } from '../lib/draftClient';
+import type { Draft, DraftRequest } from '../lib/draftSchema';
 import { draftToDrink, emptyDraft } from '../lib/draftToDrink';
 import { buildParts } from '../lib/drinkParts';
 import { DrinkViewer } from './DrinkViewer';
@@ -43,20 +44,6 @@ async function prepareImage(file: File): Promise<{ blob: Blob; base64: string }>
     r.readAsDataURL(blob);
   });
   return { blob, base64: dataUrl.slice(dataUrl.indexOf(',') + 1) };
-}
-
-async function requestDraft(body: DraftRequest, signal: AbortSignal): Promise<Draft> {
-  let res: Response;
-  try {
-    res = await fetch('/api/draft-drink', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal });
-  } catch (e) {
-    if ((e as Error).name === 'AbortError') throw e;
-    throw new Error("Couldn't reach the recipe server. Is the dev server running?");
-  }
-  const data = (await res.json().catch(() => null)) as DraftResponse | null;
-  if (!data) throw new Error(res.status === 404 ? "Photo scanning needs the local server, so it doesn't work on the hosted site. Run the app with `npm run dev`, or fill the recipe in by hand." : 'The server sent an unexpected response.');
-  if ('error' in data) throw new Error(data.message);
-  return data.draft;
 }
 
 export function AddDrink({ start, onClose, onSave }: Props) {
@@ -167,7 +154,7 @@ export function AddDrink({ start, onClose, onSave }: Props) {
               onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && fileInput.current?.click()}
             >
               <span className="dropzone-icon">📷</span>
-              <strong>Drop a photo here or click to choose</strong>
+              <strong>Choose a photo or drop one here</strong>
               <span className="muted">On a phone this opens the camera.</span>
             </div>
             <input ref={fileInput} type="file" accept="image/*" capture="environment" hidden onChange={(e) => void onFile(e.target.files?.[0])} />

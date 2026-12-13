@@ -1,0 +1,19 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "cocktail-explorer-api",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-01",
+  // Browsers may only call the API from these origins (comma-separated). Local Vite dev is included.
+  "vars": {
+    "ALLOWED_ORIGINS": "https://akekade.github.io,http://localhost:5173"
+  },
+  // Set with `npx wrangler secret put ANTHROPIC_API_KEY`; locally, put it in worker/.dev.vars.
+  "secrets": { "required": ["ANTHROPIC_API_KEY"] },
+  // Each scan costs real money, so cap both one visitor and everyone together.
+  // Limits apply per Cloudflare location; the Anthropic Console spend limit is the hard backstop.
+  "ratelimits": [
+    { "name": "PER_IP_LIMITER", "namespace_id": "7301", "simple": { "limit": 5, "period": 60 } },
+    { "name": "GLOBAL_LIMITER", "namespace_id": "7302", "simple": { "limit": 30, "period": 60 } }
+  ],
+  "observability": { "enabled": true }
+}

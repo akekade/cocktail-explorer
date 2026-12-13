@@ -150,7 +150,7 @@ export function App() {
               Map
             </button>
           </div>
-          <button className="btn primary add-btn" onClick={() => setAdding({ kind: 'upload' })}>
+          <button className="btn primary add-btn" aria-label="Add drink" onClick={() => setAdding({ kind: 'upload' })}>
             <span aria-hidden>+</span> <span className="add-label">Add drink</span>
           </button>
         </div>

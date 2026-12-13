@@ -30,13 +30,17 @@ jobs:
 
       - run: npm test
 
+      - run: npm run typecheck:worker
+
       - id: pages
         uses: actions/configure-pages@v5
 
       # Pages serves the site from /<repo>/, so assets need that base path.
+      # SCAN_API_URL (a repo variable) is the deployed Worker's URL; unset leaves photo scanning off.
       - run: npm run build
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+          VITE_API_URL: ${{ vars.SCAN_API_URL }}
 
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -7,7 +7,11 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "typecheck:worker": "tsc -p worker",
+    "worker:types": "wrangler types -c worker/wrangler.jsonc worker/worker-configuration.d.ts",
+    "worker:dev": "wrangler dev -c worker/wrangler.jsonc",
+    "worker:deploy": "wrangler deploy -c worker/wrangler.jsonc"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
@@ -38,6 +42,7 @@
     "@vitejs/plugin-react": "^4.3.3",
     "typescript": "^5.6.3",
     "vite": "^5.4.10",
-    "vitest": "^2.1.4"
+    "vitest": "^2.1.4",
+    "wrangler": "^4.173.1"
   }
 }
