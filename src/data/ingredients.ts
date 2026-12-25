@@ -27,7 +27,7 @@ export const INGREDIENTS: Ingredient[] = [
   { id: 'gin', name: 'Gin', category: 'Spirits', aliases: ['london dry'] },
   { id: 'vodka', name: 'Vodka', category: 'Spirits' },
   { id: 'white-rum', name: 'White Rum', category: 'Spirits', aliases: ['light rum', 'rum', 'silver rum'] },
-  { id: 'dark-rum', name: 'Dark Rum', category: 'Spirits', aliases: ['black rum', 'goslings'] },
+  { id: 'dark-rum', name: 'Dark Rum', category: 'Spirits', aliases: ['black rum', 'goslings', 'old monk'] },
   { id: 'aged-rum', name: 'Aged Rum', category: 'Spirits', aliases: ['gold rum', 'añejo rum', 'jamaican rum'] },
   { id: 'tequila', name: 'Tequila (Blanco)', category: 'Spirits', aliases: ['tequila', 'blanco', 'silver tequila'] },
   { id: 'cachaca', name: 'Cachaça', category: 'Spirits', aliases: ['cachaca'] },
@@ -35,6 +35,9 @@ export const INGREDIENTS: Ingredient[] = [
   { id: 'cognac', name: 'Cognac', category: 'Spirits', aliases: ['brandy'] },
   { id: 'irish-whiskey', name: 'Irish Whiskey', category: 'Spirits', aliases: ['irish', 'jameson'] },
   { id: 'mezcal', name: 'Mezcal', category: 'Spirits', aliases: ['mescal'] },
+  { id: 'indian-whisky', name: 'Indian Whisky', category: 'Spirits', aliases: ['amrut', 'paul john', 'rampur'] },
+  { id: 'feni', name: 'Feni', category: 'Spirits', aliases: ['fenny', 'cashew feni', 'coconut feni', 'urrak'] },
+  { id: 'arrack', name: 'Arrack', category: 'Spirits', aliases: ['batavia arrack', 'ceylon arrack'] },
   { id: 'absinthe', name: 'Absinthe', category: 'Spirits', aliases: ['pastis', 'herbsaint', 'pernod', 'ricard'] },
 
   // Liqueurs & vermouth
@@ -77,6 +80,9 @@ export const INGREDIENTS: Ingredient[] = [
   { id: 'ginger-ale', name: 'Ginger Ale', category: 'Mixers' },
   { id: 'cola', name: 'Cola', category: 'Mixers', aliases: ['coke', 'coca cola', 'pepsi'] },
   { id: 'grapefruit-soda', name: 'Grapefruit Soda', category: 'Mixers', aliases: ['squirt', 'jarritos'] },
+  { id: 'lemon-lime-soda', name: 'Lemon-Lime Soda', category: 'Mixers', aliases: ['limca', 'sprite', '7up', '7 up'] },
+  { id: 'coconut-water', name: 'Coconut Water', category: 'Mixers', aliases: ['tender coconut'] },
+  { id: 'masala-chai', name: 'Masala Chai', category: 'Mixers', aliases: ['chai', 'spiced tea', 'chai tea'] },
   { id: 'espresso', name: 'Espresso', category: 'Mixers', aliases: ['coffee'] },
   { id: 'hot-coffee', name: 'Brewed Coffee', category: 'Mixers', aliases: ['drip coffee', 'hot coffee'] },
   { id: 'clamato', name: 'Clamato', category: 'Mixers', aliases: ['clam juice', 'tomato cocktail'] },
@@ -91,6 +97,7 @@ export const INGREDIENTS: Ingredient[] = [
   { id: 'orange-juice', name: 'Orange Juice', category: 'Juices', aliases: ['oj'], satisfiedBy: ['orange'] },
   { id: 'grapefruit-juice', name: 'Grapefruit Juice', category: 'Juices', satisfiedBy: ['grapefruit'] },
   { id: 'passion-fruit', name: 'Passion Fruit Purée', category: 'Juices', aliases: ['passion fruit', 'passion fruit juice', 'passionfruit'] },
+  { id: 'aam-panna', name: 'Aam Panna', category: 'Juices', aliases: ['raw mango', 'green mango', 'aam pana', 'aam panha'] },
   { id: 'peach-puree', name: 'White Peach Purée', category: 'Juices', aliases: ['peach puree', 'peach nectar'] },
 
   // Sweeteners
@@ -101,6 +108,8 @@ export const INGREDIENTS: Ingredient[] = [
   { id: 'honey', name: 'Honey', category: 'Sweeteners' },
   { id: 'honey-syrup', name: 'Honey Syrup', category: 'Sweeteners', satisfiedBy: ['honey'] },
   { id: 'agave-syrup', name: 'Agave Syrup', category: 'Sweeteners', aliases: ['agave nectar', 'agave'] },
+  { id: 'kokum-syrup', name: 'Kokum Syrup', category: 'Sweeteners', aliases: ['kokum', 'kokum sharbat', 'brindao'] },
+  { id: 'jaggery', name: 'Jaggery', category: 'Sweeteners', aliases: ['gur', 'panela'] },
   { id: 'raspberry-syrup', name: 'Raspberry Syrup', category: 'Sweeteners' },
 
   // Bitters
@@ -120,15 +129,20 @@ export const INGREDIENTS: Ingredient[] = [
   { id: 'grapefruit', name: 'Grapefruit', category: 'Fruit & Herbs' },
   { id: 'blackberries', name: 'Blackberries', category: 'Fruit & Herbs', aliases: ['blackberry'] },
   { id: 'ginger', name: 'Fresh Ginger', category: 'Fruit & Herbs', aliases: ['ginger root'] },
+  { id: 'cucumber', name: 'Cucumber', category: 'Fruit & Herbs' },
+  { id: 'green-chilli', name: 'Green Chillies', category: 'Fruit & Herbs', aliases: ['green chilli', 'green chili', 'chilli', 'chili'] },
 
   // Pantry
   { id: 'egg-white', name: 'Egg White', category: 'Pantry', aliases: ['egg', 'eggs'] },
   { id: 'salt', name: 'Salt', category: 'Pantry', aliases: ['kosher salt', 'sea salt'] },
+  { id: 'black-salt', name: 'Black Salt', category: 'Pantry', aliases: ['kala namak'] },
   { id: 'black-pepper', name: 'Black Pepper', category: 'Pantry', aliases: ['pepper'] },
   { id: 'worcestershire', name: 'Worcestershire Sauce', category: 'Pantry', aliases: ['worcestershire'] },
   { id: 'hot-sauce', name: 'Hot Sauce', category: 'Pantry', aliases: ['tabasco'] },
   { id: 'coffee-beans', name: 'Coffee Beans', category: 'Pantry' },
   { id: 'cream', name: 'Heavy Cream', category: 'Pantry', aliases: ['cream', 'double cream', 'whipping cream', 'light cream'] },
+  { id: 'cumin', name: 'Cumin', category: 'Pantry', aliases: ['jeera'] },
+  { id: 'cinnamon', name: 'Cinnamon', category: 'Pantry', aliases: ['cinnamon stick', 'dalchini'] },
   { id: 'nutmeg', name: 'Nutmeg', category: 'Pantry' },
   { id: 'orange-flower-water', name: 'Orange Flower Water', category: 'Pantry', aliases: ['orange blossom water'] },
   { id: 'celery-salt', name: 'Celery Salt', category: 'Pantry' },

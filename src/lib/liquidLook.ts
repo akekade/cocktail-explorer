@@ -16,7 +16,13 @@ const SCATTER: Record<string, number> = {
   sugar: 0.2,
   absinthe: 0.3, // louches a little when diluted
   'ginger-ale': 0.05,
+  'coconut-water': 0.3,
+  'kokum-syrup': 0.2,
+  jaggery: 0.4,
   // hazy
+  cucumber: 0.4,
+  cumin: 0.5,
+  'masala-chai': 0.5, // strained tea, no milk
   mint: 0.4,
   ginger: 0.5,
   'ginger-beer': 0.6,
@@ -32,6 +38,7 @@ const SCATTER: Record<string, number> = {
   blackberries: 1,
   'hot-coffee': 1.5, // dark, but you can see through a thin layer of brewed coffee
   // cloudy
+  'aam-panna': 2.5,
   orgeat: 2,
   orange: 2,
   pineapple: 2,

@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { DRINKS } from './drinks';
-import { INGREDIENT_BY_ID } from './ingredients';
+import { INGREDIENT_BY_ID, INGREDIENTS } from './ingredients';
 
 describe('built-in drinks', () => {
   it('have unique ids and names', () => {
     expect(new Set(DRINKS.map((d) => d.id)).size).toBe(DRINKS.length);
     expect(new Set(DRINKS.map((d) => d.name.toLowerCase())).size).toBe(DRINKS.length);
+  });
+
+  it('have a catalog with unique ingredient ids', () => {
+    expect(new Set(INGREDIENTS.map((i) => i.id)).size).toBe(INGREDIENTS.length);
   });
 
   it('only use catalog ingredients, with no repeats per recipe', () => {

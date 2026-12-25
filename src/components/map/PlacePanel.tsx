@@ -39,14 +39,13 @@ export function PlacePanel({ drinks, counts, place, matches, photoUrl, onSelectP
     <article className="place">
       {!place ? (
         <>
-          <div className="recipe-cat">Drinks of the World</div>
           <h2>Where does your drink come from?</h2>
           <p className="recipe-desc">Click a country on the map to see its famous drinks. Click the United States to go state by state.</p>
         </>
       ) : (
         <>
-          <div className="recipe-cat">{place.region ? 'United States' : place.country === 'US' ? 'All states' : 'Country'}</div>
           <h2>{place.name}</h2>
+          {place.region && <p className="recipe-desc">United States</p>}
 
           {!known && <p className="recipe-desc">No drinks from here in the collection yet. Snap one next time you're there and add it.</p>}
 
@@ -74,7 +73,7 @@ export function PlacePanel({ drinks, counts, place, matches, photoUrl, onSelectP
                           <span className="drink-row-text">
                             <span className="drink-row-name">{d.name}</span>
                             <span className="drink-row-sub">
-                              {[d.origin?.place, d.origin?.region && !place.region ? US_STATES[d.origin.region]?.name : null, GLASS_NAMES[d.glass]].filter(Boolean).join(' · ')}
+                              {[d.origin?.place, d.origin?.region && !place.region ? US_STATES[d.origin.region]?.name : null, GLASS_NAMES[d.glass]].filter(Boolean).join(', ')}
                             </span>
                           </span>
                           {m && m.missing.length === 0 && (

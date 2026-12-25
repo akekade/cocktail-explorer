@@ -153,18 +153,21 @@ export function AddDrink({ start, onClose, onSave }: Props) {
               tabIndex={0}
               onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && fileInput.current?.click()}
             >
-              <span className="dropzone-icon">📷</span>
+              <svg className="dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden>
+                <path d="M3 7.5h4l1.5-2.5h7L17 7.5h4v12H3z" />
+                <circle cx="12" cy="13" r="3.8" />
+              </svg>
               <strong>Choose a photo or drop one here</strong>
               <span className="muted">On a phone this opens the camera.</span>
             </div>
             <input ref={fileInput} type="file" accept="image/*" capture="environment" hidden onChange={(e) => void onFile(e.target.files?.[0])} />
             <div className="form-grid two">
               <label>
-                Restaurant or bar <span className="muted">(optional)</span>
+                <span>Restaurant or bar (optional)</span>
                 <input className="search" value={restaurant} onChange={(e) => setRestaurant(e.target.value)} placeholder="e.g. Death & Co" />
               </label>
               <label>
-                Which drink? <span className="muted">(helps with menus)</span>
+                <span>Which drink? (helps with menus)</span>
                 <input className="search" value={hint} onChange={(e) => setHint(e.target.value)} placeholder="e.g. the Oaxaca Old Fashioned" />
               </label>
             </div>

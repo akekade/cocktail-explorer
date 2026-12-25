@@ -95,7 +95,7 @@ function LiquidBand({
       attenuationColor: tint,
       attenuationDistance: Math.max(width * 0.5, 0.05),
       ior: 1.34,
-      emissive: tint.clone(),
+      emissive: glowColor(tint),
       emissiveIntensity: glowFor(t, strength),
       // what you see through the drink blurs as it gets cloudier, like looking through juice or milk
       roughness: 0.04 + 0.4 * t,
@@ -111,7 +111,7 @@ function LiquidBand({
   }, [layer, turbidity, width]);
   const glow = useMemo(() => glowFor(turbidity, tintStrength(new THREE.Color(layer.color))), [turbidity, layer.color]);
   useEffect(() => () => material.dispose(), [material]);
-  material.emissive.set(layer.color);
+  material.emissive.copy(glowColor(new THREE.Color(layer.color)));
   material.emissiveIntensity = active ? 0.55 : glow;
 
   return <mesh geometry={geometry} material={material} renderOrder={5} userData={{ part }} {...handlers} />;
@@ -126,6 +126,18 @@ const GLOW = 0.3;
  */
 function tintStrength(c: THREE.Color): number {
   return 1 - Math.min(c.r, c.g, c.b);
+}
+
+/** Glow brightness (brightest channel, linear) below which a liquid can't be told from the dark backdrop. */
+const MIN_GLOW_LEVEL = 0.17;
+
+/**
+ * Cola and coffee liqueur are so dark that glowing in their own color still reads as an empty glass.
+ * Held to the light they show red-brown, so lift very dark colors to a visible level, keeping the hue.
+ */
+function glowColor(c: THREE.Color): THREE.Color {
+  const level = Math.max(c.r, c.g, c.b);
+  return level > 0 && level < MIN_GLOW_LEVEL ? c.clone().multiplyScalar(MIN_GLOW_LEVEL / level) : c.clone();
 }
 
 function glowFor(turbidity: number, strength: number): number {

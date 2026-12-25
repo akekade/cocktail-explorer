@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { DRINKS, type Drink } from '../data/drinks';
 import { FAMOUS_DRINKS } from '../data/famousDrinks';
 import { COUNTRIES, US_STATES, parsePlaceKey } from '../data/places';
-import { drinksForPlace, extrasForPlace, placeCounts } from './origins';
+import { drinksForPlace, extrasForPlace, originText, placeCounts } from './origins';
 
 const ids = (ds: { id: string }[]) => ds.map((d) => d.id).sort();
 
@@ -27,6 +27,12 @@ describe('origin data', () => {
 describe('drinksForPlace', () => {
   it('finds library drinks by country', () => {
     expect(ids(drinksForPlace(DRINKS, 'MX'))).toEqual(['margarita', 'michelada', 'paloma', 'tequila-shot']);
+  });
+
+  it('finds the Indian drinks', () => {
+    const india = ids(drinksForPlace(DRINKS, 'IN'));
+    expect(india).toHaveLength(11);
+    expect(india).toEqual(expect.arrayContaining(['feni-limca', 'gin-tonic', 'old-monk-cola', 'patiala-peg']));
   });
 
   it('includes every state when the US is chosen', () => {
@@ -56,6 +62,14 @@ describe('extrasForPlace', () => {
     const names = extrasForPlace([...DRINKS, added], 'US', 'NY').map((x) => x.name);
     expect(names).not.toContain('Brooklyn');
     expect(names).toContain('Bronx');
+  });
+});
+
+describe('originText', () => {
+  it('names the place, state and country', () => {
+    expect(originText({ country: 'IN', place: 'Goa' })).toBe('Goa, India');
+    expect(originText({ country: 'US', region: 'LA', place: 'New Orleans' })).toBe('New Orleans, Louisiana, United States');
+    expect(originText(undefined)).toBe('');
   });
 });
 

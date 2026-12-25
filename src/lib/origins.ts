@@ -1,10 +1,17 @@
 import type { Drink, Origin } from '../data/drinks';
 import { FAMOUS_DRINKS, type FamousDrink } from '../data/famousDrinks';
+import { placeName } from '../data/places';
 
 /** Does this origin fall inside the place? Choosing a country includes all its regions. */
 export function inPlace(origin: Origin | undefined, country: string, region?: string): boolean {
   if (!origin || origin.country !== country) return false;
   return !region || origin.region === region;
+}
+
+/** Every place name an origin goes by, for text search, e.g. "New Orleans, Louisiana, United States". */
+export function originText(origin: Origin | undefined): string {
+  if (!origin) return '';
+  return [origin.place, origin.region && placeName(origin.country, origin.region), placeName(origin.country)].filter(Boolean).join(', ');
 }
 
 export function drinksForPlace(drinks: Drink[], country: string, region?: string): Drink[] {

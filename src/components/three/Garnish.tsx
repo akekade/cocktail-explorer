@@ -107,6 +107,10 @@ function GarnishModel({ type, ctx }: { type: GarnishType; ctx: Ctx }) {
       return <Celery ctx={ctx} />;
     case 'bitters-drops':
       return <BittersDrops ctx={ctx} />;
+    case 'green-chilli':
+      return <GreenChilli ctx={ctx} />;
+    case 'cinnamon-stick':
+      return <CinnamonStick ctx={ctx} />;
   }
 }
 
@@ -399,6 +403,74 @@ function BittersDrops({ ctx }: { ctx: Ctx }) {
           <Mat color="#7a1c12" active={ctx.active} />
         </mesh>
       ))}
+    </group>
+  );
+}
+
+/** A slender chilli leaning on the rim: a curved, tapering pod with its stem up. */
+function GreenChilli({ ctx }: { ctx: Ctx }) {
+  const { pod, stem } = useMemo(() => {
+    const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0, 0), new THREE.Vector3(0.03, -0.2, 0), new THREE.Vector3(0.015, -0.4, 0), new THREE.Vector3(-0.05, -0.56, 0)]);
+    const rings = 40;
+    const sides = 14;
+    const pod = new THREE.TubeGeometry(curve, rings, 1, sides);
+    // TubeGeometry has one radius, so pull each ring in towards the curve to taper it
+    const pos = pod.attributes.position;
+    const p = new THREE.Vector3();
+    for (let i = 0; i <= rings; i++) {
+      const t = i / rings;
+      const radius = 0.046 * Math.min(1, 0.55 + t * 5) * Math.pow(1 - t, 0.55) + 0.001;
+      const c = curve.getPointAt(t);
+      for (let j = 0; j <= sides; j++) {
+        const k = i * (sides + 1) + j;
+        p.fromBufferAttribute(pos, k).sub(c).multiplyScalar(radius).add(c);
+        pos.setXYZ(k, p.x, p.y, p.z);
+      }
+    }
+    pod.computeVertexNormals();
+    const stem = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0, -0.01, 0), new THREE.Vector3(0, 0.07, 0), new THREE.Vector3(0.035, 0.14, 0)]), 16, 0.01, 8);
+    return { pod, stem };
+  }, []);
+  return (
+    <group position={[ctx.r * 0.74, ctx.top + 0.16, 0.04]} rotation={[0, 0, -0.3]}>
+      <mesh geometry={pod}>
+        <meshPhysicalMaterial color="#3f8f24" roughness={0.25} clearcoat={0.8} emissive={ctx.active ? '#ffcf7a' : '#000000'} emissiveIntensity={ctx.active ? 0.3 : 0} />
+      </mesh>
+      <mesh position={[0, 0.002, 0]}>
+        <sphereGeometry args={[0.032, 16, 10]} />
+        <Mat color="#5f8f35" active={ctx.active} />
+      </mesh>
+      <mesh geometry={stem}>
+        <Mat color="#6f9440" active={ctx.active} />
+      </mesh>
+    </group>
+  );
+}
+
+/** A cinnamon quill standing in the drink: bark rolled in from both edges. */
+function CinnamonStick({ ctx }: { ctx: Ctx }) {
+  const len = 0.85;
+  const geo = useMemo(() => {
+    const s = new THREE.Shape();
+    const coil = (side: 1 | -1) => Array.from({ length: 29 }, (_, i) => {
+      const a = (i / 28) * Math.PI * 2.6;
+      const r = 0.034 - (i / 28) * 0.02;
+      return new THREE.Vector2(side * (0.034 - Math.sin(a) * r), Math.cos(a) * r);
+    });
+    const thick = 0.008;
+    const spine = [...coil(-1).reverse(), ...coil(1)];
+    const offset = spine.map((p, i) => {
+      const d = spine[Math.min(i + 1, spine.length - 1)].clone().sub(spine[Math.max(i - 1, 0)]).normalize();
+      return new THREE.Vector2(p.x + d.y * thick, p.y - d.x * thick);
+    });
+    s.setFromPoints([...spine, ...offset.reverse()]);
+    return new THREE.ExtrudeGeometry(s, { depth: len, bevelEnabled: false });
+  }, []);
+  return (
+    <group position={[ctx.r * 0.7, ctx.top + 0.3, 0.02]} rotation={[0, 0, -0.32]}>
+      <mesh geometry={geo} rotation={[Math.PI / 2, 0, 0]}>
+        <Mat color="#8a4b22" active={ctx.active} roughness={0.85} side={THREE.DoubleSide} />
+      </mesh>
     </group>
   );
 }

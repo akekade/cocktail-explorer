@@ -1,4 +1,5 @@
 import { CLASSIC_DRINKS } from './classicDrinks';
+import { INDIAN_DRINKS } from './indianDrinks';
 
 export type GlassType =
   | 'rocks'
@@ -36,7 +37,9 @@ export type GarnishType =
   | 'umbrella'
   | 'coffee-beans'
   | 'celery'
-  | 'bitters-drops';
+  | 'bitters-drops'
+  | 'green-chilli'
+  | 'cinnamon-stick';
 
 export type Category = 'Spirit-Forward' | 'Sours' | 'Highballs' | 'Tiki & Tropical' | 'Sparkling' | 'Neat & Simple';
 
@@ -514,7 +517,7 @@ export const DRINKS: Drink[] = [
   {
     id: 'gin-tonic',
     name: 'Gin & Tonic',
-    origin: { country: 'GB', note: 'Born in British India, where tonic was taken against malaria.' },
+    origin: { country: 'IN', note: 'Born in British India, where the British mixed gin into the tonic they took against malaria.' },
     category: 'Highballs',
     description: 'Gin and tonic over plenty of ice. Simple, but the details (cold glass, fresh tonic) matter.',
     glass: 'highball',
@@ -1031,6 +1034,7 @@ export const DRINKS: Drink[] = [
     },
   },
   ...CLASSIC_DRINKS,
+  ...INDIAN_DRINKS,
 ];
 
 export const DRINK_BY_ID: Record<string, Drink> = Object.fromEntries(DRINKS.map((d) => [d.id, d]));
@@ -1056,6 +1060,8 @@ export const GARNISH_TYPES: GarnishType[] = [
   'coffee-beans',
   'celery',
   'bitters-drops',
+  'green-chilli',
+  'cinnamon-stick',
 ];
 
 export const CATEGORIES: Category[] = ['Spirit-Forward', 'Sours', 'Highballs', 'Tiki & Tropical', 'Sparkling', 'Neat & Simple'];

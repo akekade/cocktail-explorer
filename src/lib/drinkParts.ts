@@ -20,6 +20,8 @@ export const GARNISH_INGREDIENT: Record<GarnishType, string[]> = {
   'coffee-beans': ['coffee-beans'],
   celery: ['celery'],
   'bitters-drops': ['angostura'],
+  'green-chilli': ['green-chilli'],
+  'cinnamon-stick': ['cinnamon'],
 };
 
 export interface DrinkParts {

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { CATEGORIES, GLASS_NAMES, type Category, type Drink } from '../data/drinks';
 import { ingredientName } from '../data/ingredients';
+import { originText } from '../lib/origins';
 import type { DrinkMatch } from '../lib/matcher';
 
 interface Props {
@@ -28,7 +29,8 @@ export function DrinkList({ drinks, selectedId, onSelect, matches, photoUrl }: P
         d.name.toLowerCase().includes(q) ||
         d.ingredients.some((i) => ingredientName(i.id).toLowerCase().includes(q)) ||
         !!d.source?.restaurant?.toLowerCase().includes(q) ||
-        GLASS_NAMES[d.glass].toLowerCase().includes(q)
+        GLASS_NAMES[d.glass].toLowerCase().includes(q) ||
+        originText(d.origin).toLowerCase().includes(q)
       );
     });
   }, [drinks, query, category]);
@@ -38,11 +40,11 @@ export function DrinkList({ drinks, selectedId, onSelect, matches, photoUrl }: P
       <input
         className="search"
         type="search"
-        placeholder="Search drinks or ingredients…"
+        placeholder="Drink, ingredient or place"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
       />
-      <div className="chips">
+      <div className="chips filters">
         {(['All', ...(hasMine ? [MINE] : []), ...CATEGORIES] as Filter[]).map((c) => (
           <button key={c} className={`chip ${category === c ? 'on' : ''}`} onClick={() => setCategory(c)}>
             {c}

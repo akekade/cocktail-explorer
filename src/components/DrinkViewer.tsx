@@ -99,10 +99,14 @@ export function DrinkViewer({ drink, parts, selected, onSelect }: Props) {
 
         <DrinkModel key={drink.id} drink={drink} parts={parts} activeKey={activeKey} handlers={handlers} />
 
-        {/* bar-top coaster */}
+        {/* leather coaster with a brass edge */}
         <mesh position={[0, -0.012, 0]} receiveShadow>
-          <cylinderGeometry args={[0.95, 0.95, 0.02, 64]} />
+          <cylinderGeometry args={[0.8, 0.8, 0.02, 64]} />
           <meshStandardMaterial color="#2b1e17" roughness={0.75} />
+        </mesh>
+        <mesh position={[0, -0.006, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[0.8, 0.007, 12, 128]} />
+          <meshStandardMaterial color="#e3a85c" metalness={0.9} roughness={0.3} />
         </mesh>
         <ContactShadows position={[0, 0.001, 0]} opacity={0.55} scale={4} blur={2.4} far={2.5} />
 
@@ -123,8 +127,8 @@ export function DrinkViewer({ drink, parts, selected, onSelect }: Props) {
       </Canvas>
 
       <div className="viewer-hint">
-        <span className="hint-mouse">Drag to spin · Scroll to zoom · Click any part</span>
-        <span className="hint-touch">Drag to spin · Pinch to zoom · Tap any part</span>
+        <span className="hint-mouse">Drag to spin, scroll to zoom, click any part</span>
+        <span className="hint-touch">Drag to spin, pinch to zoom, tap any part</span>
       </div>
 
       <button className="inside-btn" onClick={() => setInsideOpen((o) => !o)}>
@@ -169,7 +173,7 @@ export function DrinkViewer({ drink, parts, selected, onSelect }: Props) {
             </button>
           </div>
           <div className="inside-meta">
-            {GLASS_NAMES[drink.glass]} · {ICE_NAMES[drink.ice]}
+            {GLASS_NAMES[drink.glass]}, {ICE_NAMES[drink.ice].toLowerCase()}
           </div>
           <ul className="inside-list">
             {drink.ingredients.map((ing) => (
@@ -223,7 +227,7 @@ function Backdrop() {
     c.height = 512;
     const g = c.getContext('2d');
     if (!g) return;
-    // matches .center in styles.css: ellipse at 50% 40%, #3a2a24 → #1d1517 (55%) → #100d0f
+    // matches --stage in styles.css
     const grad = g.createRadialGradient(256, 205, 0, 256, 205, 362);
     grad.addColorStop(0, '#3a2a24');
     grad.addColorStop(0.55, '#1d1517');

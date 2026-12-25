@@ -139,7 +139,7 @@ export function App() {
     <div className={`app view-${view}`}>
       <header className="topbar">
         <div className="brand">
-          <span className="brand-mark">◆</span> Cocktail Explorer
+          Cocktail Explorer
         </div>
         <div className="topbar-actions">
           <div className="tabs" role="tablist" aria-label="Main view">

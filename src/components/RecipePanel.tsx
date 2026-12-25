@@ -26,19 +26,17 @@ export function RecipePanel({ drink, parts, pantry, focus, onFocus, onFocusIngre
   return (
     <article className="recipe">
       {photoUrl && <img className="recipe-photo" src={photoUrl} alt={`Your photo of ${drink.name}`} />}
-      <div className="recipe-cat">{drink.category}</div>
       <h2>{drink.name}</h2>
-      {(drink.source || drink.origin) && (
-        <div className="recipe-source">
-          {drink.source?.restaurant && <span>From {drink.source.restaurant}</span>}
-          {drink.origin && (
-            <button className="link" onClick={onShowOnMap} title="Show on the map">
-              📍 {[drink.origin.place, placeName(drink.origin.country, drink.origin.region)].filter(Boolean).join(', ')}
-            </button>
-          )}
-          {drink.source && <span className="muted">Added {new Date(drink.source.addedAt).toLocaleDateString()}</span>}
-        </div>
-      )}
+      <div className="recipe-source">
+        <span>{drink.category}</span>
+        {drink.source?.restaurant && <span>From {drink.source.restaurant}</span>}
+        {drink.origin && (
+          <button className="link" onClick={onShowOnMap} title="Show on the map">
+            {[drink.origin.place, placeName(drink.origin.country, drink.origin.region)].filter(Boolean).join(', ')}
+          </button>
+        )}
+        {drink.source && <span className="muted">Added {new Date(drink.source.addedAt).toLocaleDateString()}</span>}
+      </div>
       {drink.description && <p className="recipe-desc">{drink.description}</p>}
 
       <div className="meta">
@@ -65,13 +63,14 @@ export function RecipePanel({ drink, parts, pantry, focus, onFocus, onFocusIngre
             <li key={ing.id}>
               <button className={`ing-row ${on ? 'focus' : ''}`} onClick={() => onFocusIngredient(ing.id)}>
                 {showStock && <span className={`stock ${have ? 'have' : ing.optional ? 'opt' : 'need'}`}>{have ? '✓' : '·'}</span>}
-                <span className="ing-amt">{ing.amount}</span>
                 <span className="ing-name">
                   {ingredientName(ing.id)}
                   {ing.alt && <span className="ing-alt"> or {ing.alt.map(ingredientName).join(' / ')}</span>}
-                  {ing.optional && <span className="ing-opt">optional</span>}
-                  {ing.note && <span className="ing-note">{ing.note}</span>}
+                  {ing.optional && <span className="ing-opt"> (optional)</span>}
                 </span>
+                <span className="ing-lead" aria-hidden />
+                <span className="ing-amt">{ing.amount}</span>
+                {ing.note && <span className="ing-note">{ing.note}</span>}
               </button>
             </li>
           );
